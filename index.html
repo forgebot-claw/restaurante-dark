@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="[NOME_DO_RESTAURANTE] - Restaurante moderno em [LOCALIDADE]. Descubra a nossa gastronomia.">
+    <title>[NOME_DO_RESTAURANTE] | Restaurante</title>
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração TailwindCSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0f0f0f',
+                        darker: '#0a0a0a',
+                        amber: {
+                            DEFAULT: '#f59e0b',
+                            light: '#fbbf24',
+                            dark: '#d97706'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fontes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos personalizados -->
+    <style>
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 4px;
+        }
+        
+        /* Hover effects */
+        .hover-amber:hover {
+            color: #fbbf24;
+        }
+        
+        /* Menu item animation */
+        .menu-item {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        .menu-item:nth-child(1) { animation-delay: 0.1s; }
+        .menu-item:nth-child(2) { animation-delay: 0.2s; }
+        .menu-item:nth-child(3) { animation-delay: 0.3s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-gray-100 font-sans antialiased">
+    
+    <!-- ============================================
+         NAVEGAÇÃO
+    ============================================= -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-dark/95 backdrop-blur-sm border-b border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#" class="text-xl sm:text-2xl font-bold text-amber">
+                    [NOME_DO_RESTAURANTE]
+                </a>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="hover-amber transition-colors">Início</a>
+                    <a href="#sobre" class="hover-amber transition-colors">Sobre</a>
+                    <a href="#menu" class="hover-amber transition-colors">Menu</a>
+                    <a href="#galeria" class="hover-amber transition-colors">Galeria</a>
+                    <a href="#contacto" class="hover-amber transition-colors">Contacto</a>
+                    <a href="#reservar" class="bg-amber text-dark px-5 py-2 rounded-lg font-semibold hover:bg-amber-light transition-colors">
+                        Reservar
+                    </a>
+                </div>
+                
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-100 p-2" aria-label="Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darker border-t border-gray-800">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#inicio" class="block hover-amber transition-colors">Início</a>
+                <a href="#sobre" class="block hover-amber transition-colors">Sobre</a>
+                <a href="#menu" class="block hover-amber transition-colors">Menu</a>
+                <a href="#galeria" class="block hover-amber transition-colors">Galeria</a>
+                <a href="#contacto" class="block hover-amber transition-colors">Contacto</a>
+                <a href="#reservar" class="block bg-amber text-dark px-5 py-2 rounded-lg font-semibold text-center">
+                    Reservar
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+    ============================================= -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80" 
+                 alt="Ambiente do restaurante" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark/80 via-dark/70 to-dark"></div>
+        </div>
+        
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 sm:px-6 max-w-4xl mx-auto">
+            <p class="text-amber text-sm sm:text-base uppercase tracking-widest mb-4 animate-pulse">
+                Cuisine Moderne & Tradition
+            </p>
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold mb-6 leading-tight">
+                [NOME_DO_RESTAURANTE]
+            </h1>
+            <p class="text-gray-300 text-lg sm:text-xl mb-8 max-w-2xl mx-auto">
+                Descubra uma experiência gastronómica única. Pratos artesanais, ingredientes frescos e um ambiente acolhedor.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#reservar" class="bg-amber text-dark px-8 py-4 rounded-lg font-semibold text-lg hover:bg-amber-light transition-colors">
+                    Fazer Reserva
+                </a>
+                <a href="#menu" class="border border-amber text-amber px-8 py-4 rounded-lg font-semibold text-lg hover:bg-amber hover:text-dark transition-colors">
+                    Ver Menu
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ABOUT SECTION
+    ============================================= -->
+    <section id="sobre" class="py-20 sm:py-32 bg-darker">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Image -->
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=800&q=80" 
+                         alt="Cozinha do restaurante"
+                         class="rounded-2xl shadow-2xl w-full">
+                    <!-- Decorative element -->
+                    <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-amber rounded-lg opacity-20"></div>
+                </div>
+                
+                <!-- Content -->
+                <div>
+                    <h2 class="text-amber text-sm uppercase tracking-widest mb-2">Sobre Nós</h2>
+                    <h3 class="text-3xl sm:text-4xl font-bold mb-6">
+                        Paixão pela Gastronomia
+                    </h3>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        Fundado em [ANO_DE_FUNDAÇÃO], o [NOME_DO_RESTAURANTE] nasce da paixão pela cozinha tradicional portuguesa com um toque moderno.
+                    </p>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Os nossos chefs combinam ingredientes frescos e locais para criar pratos que contam histórias. Cada receita é preparada com dedicação e rigor, garantindo uma experiência gastronómica inesquecível.
+                    </p>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6 pt-4">
+                        <div class="text-center">
+                            <div class="text-2xl sm:text-3xl font-bold text-amber">[ANOS+]</div>
+                            <div class="text-gray-400 text-sm">Anos de Experiência</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl sm:text-3xl font-bold text-amber">[CLIENTES+]</div>
+                            <div class="text-gray-400 text-sm">Clientes Satisfeitos</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl sm:text-3xl font-bold text-amber">[PRÉMIOS]</div>
+                            <div class="text-gray-400 text-sm">Prémios</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         MENU PREVIEW SECTION
+    ============================================= -->
+    <section id="menu" class="py-20 sm:py-32 bg-dark">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-amber text-sm uppercase tracking-widest mb-2">O Nosso Menu</h2>
+                <h3 class="text-3xl sm:text-4xl font-bold mb-4">Sabores que Inspiram</h3>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Descubra as nossas especialidades, preparadas com ingredientes seleccionados
+                </p>
+            </div>
+            
+            <!-- Menu Categories Tabs -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="showCategory('entradas')" class="menu-tab active px-6 py-3 rounded-full border border-amber text-amber hover:bg-amber hover:text-dark transition-all" data-category="entradas">
+                    Entradas
+                </button>
+                <button onclick="showCategory('pratos')" class="menu-tab px-6 py-3 rounded-full border border-gray-600 text-gray-400 hover:border-amber hover:text-amber transition-all" data-category="pratos">
+                    Pratos Principais
+                </button>
+                <button onclick="showCategory('sobremesas')" class="menu-tab px-6 py-3 rounded-full border border-gray-600 text-gray-400 hover:border-amber hover:text-amber transition-all" data-category="sobremesas">
+                    Sobremesas
+                </button>
+            </div>
+            
+            <!-- Entradas Category -->
+            <div id="entradas" class="menu-category grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="menu-item bg-darker rounded-2xl p-6 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="text-xl font-semibold">Bruschetta Tradicional</h4>
+                        <span class="text-amber font-bold">[PREÇO]€</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Pão artesanal, tomate fresco, manjericão, alho, azeitevirgem</p>
+                </div>
+                
+                <div class="menu-item bg-darker rounded-2xl p-6 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="text-xl font-semibold">Carpaccio de Novilho</h4>
+                        <span class="text-amber font-bold">[PREÇO]€</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Filé muito fino, rúcula, parmesão, alcaparras, molho mostarda</p>
+                </div>
+                
+                <div class="menu-item bg-darker rounded-2xl p-6 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="text-xl font-semibold">Sopa do Dia</h4>
+                        <span class="text-amber font-bold">[PREÇO]€</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Preparada diariamente com ingredientes frescos da época</p>
+                </div>
+            </div>
+            
+            <!-- Pratos Category (hidden by default) -->
+            <div id="pratos" class="menu-category hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="menu-item bg-darker rounded-2xl p-6 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="text-xl font-semibold">Bacalhau à Brás</h4>
+                        <span class="text-amber font-bold">[PREÇO]€</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Bacalhau desfiado, batata palha, ovo, azeitonas, salsa</p>
+                </div>
+                
+                <div class="menu-item bg-darker rounded-2xl p-6 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="text-xl font-semibold">Picanha na Brasa</h4>
+                        <span class="text-amber font-bold">[PREÇO]€</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Carne seleccionada, tempero especial, acompanhamento à escolha</p>
+                </div>
+                
+                <div class="menu-item bg-darker rounded-2xl p-6 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="text-xl font-semibold">Risoto de Cogumelos</h4>
+                        <span class="text-amber font-bold">[PREÇO]€</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Arroz arbório, cogumelos frescos, parmesão, vinho branco</p>
+                </div>
+            </div>
+            
+            <!-- Sobremesas Category (hidden by default) -->
+            <div id="sobremesas" class="menu-category hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="menu-item bg-darker rounded-2xl p-6 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="text-xl font-semibold">Pudim Flan</h4>
+                        <span class="text-amber font-bold">[PREÇO]€</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Receita tradicional, caramelo caseiro, nata fresca</p>
+                </div>
+                
+                <div class="menu-item bg-darker rounded-2xl p-6 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="text-xl font-semibold">Cheesecake</h4>
+                        <span class="text-amber font-bold">[PREÇO]€</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Base de bolacha, queijo cremoso, topping de frutos vermelhos</p>
+                </div>
+                
+                <div class="menu-item bg-darker rounded-2xl p-6 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="text-xl font-semibold">Mousse de Chocolate</h4>
+                        <span class="text-amber font-bold">[PREÇO]€</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Chocolate 70% cacau, natas, ovo, café</p>
+                </div>
+            </div>
+            
+            <!-- View Full Menu Button -->
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center text-amber hover:text-amber-light transition-colors">
+                    Ver Menu Completo
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         GALLERY SECTION
+    ============================================= -->
+    <section id="galeria" class="py-20 sm:py-32 bg-darker">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-amber text-sm uppercase tracking-widest mb-2">Galeria</h2>
+                <h3 class="text-3xl sm:text-4xl font-bold mb-4">Momentos Inesquecíveis</h3>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Descubra o ambiente e os pratos que tornam a nossa experiência única
+                </p>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Gallery Item 1 -->
+                <div class="aspect-square rounded-xl overflow-hidden cursor-pointer group">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" 
+                         alt="Prato" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-amber/0 group-hover:bg-amber/20 transition-colors"></div>
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="aspect-square rounded-xl overflow-hidden cursor-pointer group">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" 
+                         alt="Ambiente" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-amber/0 group-hover:bg-amber/20 transition-colors"></div>
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="aspect-square rounded-xl overflow-hidden cursor-pointer group">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" 
+                         alt="Cocktail" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-amber/0 group-hover:bg-amber/20 transition-colors"></div>
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="aspect-square rounded-xl overflow-hidden cursor-pointer group">
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80" 
+                         alt="Interior" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-amber/0 group-hover:bg-amber/20 transition-colors"></div>
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="aspect-square rounded-xl overflow-hidden cursor-pointer group">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" 
+                         alt="Prato" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-amber/0 group-hover:bg-amber/20 transition-colors"></div>
+                </div>
+                
+                <!-- Gallery Item 6 -->
+                <div class="aspect-square rounded-xl overflow-hidden cursor-pointer group">
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80" 
+                         alt="Prato" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-amber/0 group-hover:bg-amber/20 transition-colors"></div>
+                </div>
+                
+                <!-- Gallery Item 7 -->
+                <div class="aspect-square rounded-xl overflow-hidden cursor-pointer group">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&q=80" 
+                         alt="Bebida" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-amber/0 group-hover:bg-amber/20 transition-colors"></div>
+                </div>
+                
+                <!-- Gallery Item 8 -->
+                <div class="aspect-square rounded-xl overflow-hidden cursor-pointer group">
+                    <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=600&q=80" 
+                         alt="Interior" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-amber/0 group-hover:bg-amber/20 transition-colors"></div>
+                </div>
+            </div>
+            
+            <!-- Placeholder Note -->
+            <p class="text-center text-gray-500 text-sm mt-8">
+                <!-- Substitua estas imagens pela galeria real do restaurante -->
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         RESERVATION CTA SECTION
+    ============================================= -->
+    <section id="reservar" class="py-20 sm:py-32 bg-dark relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute top-0 left-0 w-full h-full">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber/5 rounded-full"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="bg-darker rounded-3xl p-8 sm:p-12 border border-gray-800">
+                <div class="text-center mb-10">
+                    <h2 class="text-amber text-sm uppercase tracking-widest mb-2">Reservas</h2>
+                    <h3 class="text-3xl sm:text-4xl font-bold mb-4">Faça a Sua Reserva</h3>
+                    <p class="text-gray-400">
+                        Garanta o seu lugar e enjoy uma experiência gastronómica única
+                    </p>
+                </div>
+                
+                <!-- Reservation Form -->
+                <form class="space-y-6" onsubmit="handleReservation(event)">
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <!-- Name -->
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Nome</label>
+                            <input type="text" 
+                                   placeholder="O seu nome" 
+                                   class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3 text-gray-100 focus:border-amber focus:outline-none transition-colors"
+                                   required>
+                        </div>
+                        
+                        <!-- Phone -->
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Telefone</label>
+                            <input type="tel" 
+                                   placeholder="[TELEFONE]" 
+                                   class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3 text-gray-100 focus:border-amber focus:outline-none transition-colors"
+                                   required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <!-- Date -->
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Data</label>
+                            <input type="date" 
+                                   class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3 text-gray-100 focus:border-amber focus:outline-none transition-colors"
+                                   required>
+                        </div>
+                        
+                        <!-- Time -->
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Hora</label>
+                            <select class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3 text-gray-100 focus:border-amber focus:outline-none transition-colors" required>
+                                <option value="">Selecione a hora</option>
+                                <option value="12:00">12:00</option>
+                                <option value="12:30">12:30</option>
+                                <option value="13:00">13:00</option>
+                                <option value="13:30">13:30</option>
+                                <option value="14:00">14:00</option>
+                                <option value="19:00">19:00</option>
+                                <option value="19:30">19:30</option>
+                                <option value="20:00">20:00</option>
+                                <option value="20:30">20:30</option>
+                                <option value="21:00">21:00</option>
+                                <option value="21:30">21:30</option>
+                                <option value="22:00">22:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Guests -->
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Número de Pessoas</label>
+                        <select class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3 text-gray-100 focus:border-amber focus:outline-none transition-colors" required>
+                            <option value="1">1 pessoa</option>
+                            <option value="2" selected>2 pessoas</option>
+                            <option value="3">3 pessoas</option>
+                            <option value="4">4 pessoas</option>
+                            <option value="5">5 pessoas</option>
+                            <option value="6">6 pessoas</option>
+                            <option value="7+">7+ pessoas</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Notes -->
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Observações (opcional)</label>
+                        <textarea placeholder="Alergias, preferências, occasions especial..." 
+                                  rows="3"
+                                  class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3 text-gray-100 focus:border-amber focus:outline-none transition-colors resize-none"></textarea>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" 
+                            class="w-full bg-amber text-dark py-4 rounded-lg font-semibold text-lg hover:bg-amber-light transition-colors">
+                        Confirmar Reserva
+                    </button>
+                </form>
+                
+                <!-- Contact Info -->
+                <div class="mt-8 pt-8 border-t border-gray-800 text-center">
+                    <p class="text-gray-400">
+                        Prefere ligar? 
+                        <a href="tel:[TELEFONE]" class="text-amber hover:text-amber-light transition-colors">
+                            [TELEFONE]
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CONTACT SECTION
+    ============================================= -->
+    <section id="contacto" class="py-20 sm:py-32 bg-darker">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-amber text-sm uppercase tracking-widest mb-2">Contacto</h2>
+                <h3 class="text-3xl sm:text-4xl font-bold mb-4">Venha Visitar-nos</h3>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Estamos localizados no coração da cidade. Venha conhecer-nos!
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <!-- Address -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-amber/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Morada</h4>
+                            <p class="text-gray-400">[MORADA]<br>[LOCALIDADE], [CODIGO_POSTAL]</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Phone -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-amber/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Telefone</h4>
+                            <a href="tel:[TELEFONE]" class="text-gray-400 hover:text-amber transition-colors">
+                                [TELEFONE]
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-amber/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Email</h4>
+                            <a href="mailto:[EMAIL]" class="text-gray-400 hover:text-amber transition-colors">
+                                [EMAIL]
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Hours -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-amber/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Horário</h4>
+                            <p class="text-gray-400">
+                                Segunda a Quinta: [HORA_ABRIR] - [HORA_FECHAR]<br>
+                                Sexta a Domingo: [HORA_ABRIR] - [HORA_FECHAR]
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Google Maps Embed Placeholder -->
+                <div class="bg-dark rounded-2xl overflow-hidden border border-gray-800">
+                    <!-- Google Maps Placeholder - Substitua pelo embed real -->
+                    <div class="aspect-square lg:aspect-auto lg:h-full min-h-[300px] bg-gray-800 flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&q=80" 
+                             alt="Mapa"
+                             class="w-full h-full object-cover opacity-50">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="bg-darker/90 px-6 py-4 rounded-xl text-center">
+                                <svg class="w-8 h-8 text-amber mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <p class="text-gray-400 text-sm">
+                                    Google Maps Embed<br>
+                                    <span class="text-gray-500">Substitua pelo embed real</span>
+                                </p>
+                                <!-- Para嵌入 Google Maps, use:
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=..." 
+                                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                                </iframe> 
+                                -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+    ============================================= -->
+    <footer class="bg-dark border-t border-gray-800 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <!-- Brand -->
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <a href="#" class="text-2xl font-bold text-amber block mb-4">
+                        [NOME_DO_RESTAURANTE]
+                    </a>
+                    <p class="text-gray-400 text-sm">
+                        Uma experiência gastronómica única no coração de [LOCALIDADE].
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Navegação</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-amber transition-colors text-sm">Início</a></li>
+                        <li><a href="#sobre" class="text-gray-400 hover:text-amber transition-colors text-sm">Sobre</a></li>
+                        <li><a href="#menu" class="text-gray-400 hover:text-amber transition-colors text-sm">Menu</a></li>
+                        <li><a href="#contacto" class="text-gray-400 hover:text-amber transition-colors text-sm">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Hours -->
+                <div>
+                    <h4 class="font-semibold mb-4">Horário</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Seg - Qui: [HORA] - [HORA]</li>
+                        <li>Sex - Sáb: [HORA] - [HORA]</li>
+                        <li>Domingo: [HORA] - [HORA]</li>
+                    </ul>
+                </div>
+                
+                <!-- Social Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Siga-nos</h4>
+                    <div class="flex space-x-4">
+                        <!-- Facebook -->
+                        <a href="[FACEBOOK_URL]" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber hover:text-dark transition-colors"
+                           aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        
+                        <!-- Instagram -->
+                        <a href="[INSTAGRAM_URL]" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber hover:text-dark transition-colors"
+                           aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        
+                        <!-- TripAdvisor -->
+                        <a href="[TRIPADVISOR_URL]" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber hover:text-dark transition-colors"
+                           aria-label="TripAdvisor">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2Z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500 text-sm">
+                    © [ANO] [NOME_DO_RESTAURANTE]. Todos os direitos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+    ============================================= -->
+    <script>
+        /**
+         * ========================================
+         * FORGE - Template JavaScript
+         * Restaurante Moderno Dark Theme
+         * ========================================
+         */
+        
+        // ==========================================
+        // Mobile Menu Toggle
+        // ==========================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // ==========================================
+        // Navbar Scroll Effect
+        // ==========================================
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark/98');
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('bg-dark/98');
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+        
+        // ==========================================
+        // Menu Category Tabs
+        // ==========================================
+        function showCategory(categoryId) {
+            // Hide all categories
+            document.querySelectorAll('.menu-category').forEach(category => {
+                category.classList.add('hidden');
+            });
+            
+            // Show selected category
+            document.getElementById(categoryId).classList.remove('hidden');
+            
+            // Update tab styles
+            document.querySelectorAll('.menu-tab').forEach(tab => {
+                tab.classList.remove('active', 'border-amber', 'text-amber');
+                tab.classList.add('border-gray-600', 'text-gray-400');
+                
+                if (tab.dataset.category === categoryId) {
+                    tab.classList.add('active', 'border-amber', 'text-amber');
+                    tab.classList.remove('border-gray-600', 'text-gray-400');
+                }
+            });
+        }
+        
+        // ==========================================
+        // Reservation Form Handler
+        // ==========================================
+        function handleReservation(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Log data (substitua por integração real - email, WhatsApp, etc.)
+            console.log('Reserva recebida:', data);
+            
+            // Show success message (substitua por feedback real)
+            alert('Reserva enviada com sucesso! Entraremos em contacto para confirmar.');
+            
+            // Reset form
+            event.target.reset();
+        }
+        
+        // ==========================================
+        // Smooth Scroll for Navigation Links
+        // ==========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const offsetTop = targetElement.offsetTop - 80; // Navbar height
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ==========================================
+        // Intersection Observer for Animations
+        // ==========================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe menu items for animation
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
